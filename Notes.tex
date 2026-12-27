@@ -133,6 +133,7 @@ The main function is \texttt{CheckPenroseCondition(P, target, plot\_flag, X, Cut
 \begin{itemize}
   \item \texttt{P}: the spectrum, as the handle of a function that accepts arrays of positive and negative $k$.
   \item \texttt{target}: $8\pi p/q$ for equation \eqref{eq:alber} (default: $8\pi$), and $1/(8\pi)$ for the spectrum of ocean waves, as in \eqref{eq:waves}.
+        It is negative if $pq<0$; a spectrum with one peak is then stable, and one with two peaks can be unstable.
   \item \texttt{X}: the wavenumbers to be checked. Large ones are always stable, so when in doubt check values close to $0$.
   \item \texttt{Cutoff}: the spectrum is negligible beyond it.
 \end{itemize}
@@ -145,8 +146,14 @@ $-X$, and the unstable bandwidth is $2X_*$); the handle of the figure; and \text
   h=\frac1\pi\int\frac{D_XP(k)}{k_*-k}\,dk .
 \end{equation}
 The integrand is not singular, so no Hilbert transform is needed. The winding number is the number of crossings to the right of the target at which
-$D_XP$ is decreasing, minus the number of those at which it is increasing. This holds also for spectra with several peaks. The largest $h$, divided by the
-target, is the \texttt{ratio}. The Hilbert transform, computed with the method of \cite{weideman}, is only used to plot the curves.
+$D_XP$ is decreasing, minus the number of those at which it is increasing. This holds also for spectra with several peaks. Two cases need care.
+If $D_XP$ vanishes on an interval between a positive and a negative part, as it does for narrow spectra and for separate peaks, then the curve runs
+along the real axis and turns back; its tip counts as the crossing. And the curve passes through the origin as $t\to\pm\infty$, which is one more
+crossing if the target is negative. The largest $h/\mathtt{target}$, over the given $X$ and in the limit $X\to0$, is the \texttt{ratio}. The Hilbert
+transform, computed with the method of \cite{weideman}, is only used to plot the curves.
+
+\paragraph{Validation.} The tests (\texttt{test\_penrose}) compare with exact results for Gaussian and Lorentz spectra and for narrow spectra, which
+behave like one regular wave, and with the eigenvalues of the linearized equation on a large torus, for two peaks and both signs of $pq$.
 
 \paragraph{Spectra and examples.} The folder \texttt{spectra} contains JONSWAP, Pierson--Moskowitz, Gaussian and measured spectra, in physical units.
 \texttt{demo\_Gaussian} and \texttt{demo\_waves} are examples, and \texttt{StabilityDiagrams} produces Figure~\ref{fig:diagrams}.

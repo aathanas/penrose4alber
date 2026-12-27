@@ -46,3 +46,36 @@ for c = [0.9 1.1 2] / ratio
     end
     assert(isempty(Xstar) == ~grows);
 end
+
+%% Narrow spectra: the unstable band of nearly one regular wave, X^2 < Gamma(0) q / (2 pi^2 p), and the exact ratio
+for w = [0.05 0.02 0.002]
+    P = @(k) 1.9^2/w * exp(-pi*k.^2/w^2);
+    X = linspace(1e-3, 0.6, 121);
+    [Xstar, ~, ratio] = CheckPenroseCondition(P, 8*pi, false, X);
+    limit = sqrt(1.9^2/(2*pi^2));
+    assert(Xstar < limit && Xstar > limit - 2*(X(2) - X(1)) - w);
+    assert(abs(ratio / (1.9^2/(4*pi*w^2)) - 1) < 1e-3);
+end
+
+%% Two peaks, both signs of p*q: against the eigenvalues of the linearized equation on a large torus
+two = @(C) @(k) C^2/0.1 * (exp(-pi*(k - 0.5).^2/0.01) + exp(-pi*(k + 0.5).^2/0.01));
+X   = linspace(1e-3, 1.5, 60);
+L   = 100;  j = (-85:85)';
+for c = [0.3 1; 0.4 1; 0.6 -1; 1.5 -1; 3 -1]'
+    P = two(c(1));  q = c(2);
+    [Xstar, ~, ratio] = CheckPenroseCondition(P, 8*pi/q, false, X);
+    G = P(j/L)/L;  band = [];
+    for l = 1:round(1.2*L)                       % all the pairs (a, a-l) with a or a-l in the spectrum
+        a = (j(1):j(end)+l)';  b = a - l;
+        Ga = zeros(size(a));  m = a <= j(end);  Ga(m) = G(a(m) - j(1) + 1);
+        Gb = zeros(size(b));  m = b >= j(1);    Gb(m) = G(b(m) - j(1) + 1);
+        A = diag(4*pi^2/L^2*(a.^2 - b.^2)) + q*(Ga - Gb) * ones(1, numel(a));
+        if max(imag(eig(A))) > 1e-6*sum(G), band(end+1) = l/L; end      %#ok<SAGROW>
+    end
+    assert(isempty(Xstar) == isempty(band) && (ratio > 1) == ~isempty(band));
+    if ~isempty(band), assert(Xstar <= max(band) + 1/L && Xstar > max(band) - 2*(X(2) - X(1))); end
+end
+
+%% One peak with p*q < 0: stable
+[Xstar, ~, ratio] = CheckPenroseCondition(@(k) 10*exp(-pi*k.^2/0.36^2), -8*pi, false);
+assert(isempty(Xstar) && ratio == 0);

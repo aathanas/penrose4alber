@@ -40,6 +40,8 @@ The second argument, the target, depends on how the equation is written, with $V
 | the same with $\frac p2$ instead of $p$, as in [1] | $4\pi p/q$ |
 | Deep-water waves, with the spectrum $S(k)$ of the elevation in units of $k_0$ | $1/(8\pi)$ |
 
+If $pq < 0$ the target is negative: a spectrum with one peak is then stable, but one with two peaks can be unstable.
+
 The derivation is in [Notes.pdf](Notes.pdf).
 
 ## Files
@@ -48,7 +50,7 @@ The derivation is in [Notes.pdf](Notes.pdf).
 * `spectra/` — `jonswap`, `pierson_moskowitz`, `gaussian_spectrum` and `measured_spectrum` (from a table), in physical units
 * `StabilityDiagrams.m` — produces the figures and the table in `diagrams/`
 * `demo_waves.m`, `demo_Gaussian.m` — examples
-* `test_penrose.m` — tests against exact results: `runtests('test_penrose')`
+* `test_penrose.m` — tests against exact results and against the eigenvalues of the linearized equation: `runtests('test_penrose')`
 * `Notes.pdf`, `Notes.tex` — the condition, its derivation, and the method
 * `AdaptiveSpectralHilbertTransform.m`, `hilb1.m` — Hilbert transform by Weideman's method, from [HilbertTransform](https://github.com/aathanas/HilbertTransform); only used for plots of the curves
 
