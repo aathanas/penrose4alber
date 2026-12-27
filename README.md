@@ -22,8 +22,6 @@ CheckPenroseCondition(P, 8*pi)                  % target 8*pi*p/q, here p = q = 
 
 Here $P(k) = \int \Gamma(y)\,e^{-2\pi iky}dy$.
 
-> **Correction.** Earlier versions, and [Notes.pdf](Notes.pdf), give the target $4\pi p/q$ for the first form of the equation, and $1/(4\pi)$ for deep-water waves. The correct values are $8\pi p/q$ and $1/(8\pi)$, as in the table.
-
 ## Files
 
 * `CheckPenroseCondition.m` — the check; the method is explained in the file
