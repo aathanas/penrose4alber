@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.8cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\Hil}{\mathbb{H}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rea}{\operatorname{Re}}
+
+\title{Checking the Penrose condition for the Alber equation}
+\author{Agissilaos Athanassoulis}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{The (in)stability condition}
+
+Consider the Alber equation with homogeneous background $\Gamma$,
+\begin{equation}\label{eq:alber}
+\begin{gathered}
+  i\partial_t u + p(\Delta_x-\Delta_y)u + q\bigl(V(x,t)-V(y,t)\bigr)\bigl(\Gamma(x-y)+u(x,y,t)\bigr) = 0,\\
+  V(x,t)=u(x,x,t),\qquad u(x,y,0)=u_0(x,y).
+\end{gathered}
+\end{equation}
+The background is given by its power spectrum,
+\begin{equation}\label{eq:P}
+  P(k)=\mathcal{F}_{y\to k}[\Gamma(y)]=\int_{\R}\Gamma(y)\,e^{-2\pi i k y}\,dy ,
+\end{equation}
+assumed to be smooth and rapidly decaying. The question is whether small disturbances $u$ grow exponentially in the
+linearized equation. This is a property of the background alone \cite{alber}.
+
+The divided difference of the spectrum is
+\begin{equation}\label{eq:DX}
+  D_XP(k)=\begin{cases}\dfrac{P(k+\frac X2)-P(k-\frac X2)}{X}, & X\neq 0,\\[8pt] P'(k), & X=0,\end{cases}
+\end{equation}
+and the Hilbert transform is $\Hil[f](\omega)=\frac1\pi\int \frac{f(k)}{\omega-k}\,dk$.
+
+\paragraph{Derivation.} Drop the quadratic term $\bigl(V(x)-V(y)\bigr)u$ from \eqref{eq:alber} and take
+\[
+  u(x,y,t)=e^{\lambda t}\int \hat u(k)\,e^{2\pi i (k+\frac X2)x}\,e^{-2\pi i(k-\frac X2)y}\,dk ,
+  \qquad V(x,t)=e^{\lambda t}\,e^{2\pi i X x}\,v,\quad v=\int\hat u(k)\,dk .
+\]
+Since $(k+\frac X2)^2-(k-\frac X2)^2=2kX$, the linearized equation becomes
+\[
+  \bigl(i\lambda-8\pi^2pXk\bigr)\,\hat u(k)=q\,\bigl(P(k+\tfrac X2)-P(k-\tfrac X2)\bigr)\,v .
+\]
+Dividing and integrating in $k$ gives, for $v\neq0$ and $\omega=i\lambda/(8\pi^2pX)$,
+\[
+  1=\frac{q}{8\pi^2p}\int\frac{D_XP(k)}{\omega-k}\,dk=\frac{q}{8\pi p}\,\Hil[D_XP](\omega).
+\]
+
+\paragraph{The condition.} The wavenumber $X$ is therefore \emph{unstable} if
+\begin{equation}\label{eq:cond}
+  \Hil[D_XP](\omega_*)=8\pi\frac pq\qquad\text{for some } \omega_*\text{ off the real axis,}
+\end{equation}
+and the growth rate is $\Rea\lambda$. The background is \emph{Penrose-stable} if no $X$ is unstable. As shown in \cite{krm},
+condition \eqref{eq:cond} holds if and only if
+\begin{equation}\label{eq:curve}
+  \text{the curve}\quad S_X(t)=\Hil[D_XP](t)-i\,D_XP(t),\quad t\in\overline{\R},\quad\text{winds around the point } 8\pi\frac pq .
+\end{equation}
+This is a closed curve, which starts and ends at $0$. If the point is on the curve, there is neither exponential growth nor decay.
+
+\paragraph{The constant depends on the form of the equation.} The target point $8\pi p/q$ is that of equation \eqref{eq:alber}. In
+\cite{krm} the equation is written with $\frac p2(\Delta_x-\Delta_y)$, and the target is $4\pi p/q$.
+
+\paragraph{Example.} For $P(k)=\frac{C^2}{\sigma}e^{-\pi k^2/\sigma^2}$, that is $\Gamma(y)=C^2e^{-\pi\sigma^2y^2}$, the longest disturbances
+($X\to0$) are the first to become unstable, and the threshold is
+\begin{equation}\label{eq:gauss}
+  C_*^2=4\pi\sigma^2\,\frac pq .
+\end{equation}
+For $\sigma=0.36$ and $p=q=1$ this is $C_*=1.276$.
+
+\section{Ocean waves}\label{sec:waves}
+
+Let $S(k)$ be the spectrum of the surface elevation $\eta$ of unidirectional waves in deep water, as a function of the angular
+wavenumber, so that
+\[
+  \int S(k)\,dk=\mathbb{E}(\eta^2)=\tfrac1{16}H_s^2 ,
+\]
+and let $k_0$ be its peak wavenumber and $\omega_0=\sqrt{gk_0}$. The envelope $A$, defined by
+$\eta=\Rea\bigl(A\,e^{i(k_0x-\omega_0t)}\bigr)$, satisfies, in the frame that moves with the group velocity, the cubic Schr\"odinger equation
+\[
+  iA_t+\tfrac18A_{xx}+\tfrac12|A|^2A=0 ,
+\]
+where lengths are measured in $1/k_0$, times in $1/\omega_0$ and amplitudes in $1/k_0$ (and $A$ is replaced by $\bar A$). For
+random waves that are nearly Gaussian, the covariance of $A$ satisfies \eqref{eq:alber} with
+\begin{equation}\label{eq:pq}
+  p=\tfrac18,\qquad q=1,\qquad \Gamma(0)=\mathbb{E}|A|^2=2\int S\,dk .
+\end{equation}
+There are two factors of $2$ here:
+\begin{itemize}
+  \item $\mathbb{E}|A|^2=2\,\mathbb{E}(\eta^2)$, because $\eta$ is the real part of $A\,e^{i\theta}$;
+  \item $\mathbb{E}\bigl(|A|^2A\bar A'\bigr)=2\,\mathbb{E}|A|^2\,\mathbb{E}\bigl(A\bar A'\bigr)$ for Gaussian waves, which turns the coefficient $\frac12$
+        of the Schr\"odinger equation into $q=1$.
+\end{itemize}
+For the use of this condition with measured spectra see \cite{fluids}. With $S$ in units of $k_0$, and after changing from $P(k)$ to $S$ (which is a function of the angular wavenumber), condition \eqref{eq:cond} becomes
+\begin{equation}\label{eq:waves}
+  \Hil[D_XS](\omega_*)=\frac1{8\pi} .
+\end{equation}
+It does not contain $k_0$: the stability of a JONSWAP spectrum depends only on its intensity $\alpha$ and its peakedness $\gamma$. The
+thresholds are in Table~\ref{tab:alpha} and Figure~\ref{fig:diagrams}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+$\gamma$ & 1 & 1.5 & 2 & 3.3 & 5 & 7\\
+\midrule
+critical $\alpha$ & 0.125 & 0.056 & 0.034 & 0.0156 & 0.0088 & 0.0057\\
+\bottomrule
+\end{tabular}
+\caption{JONSWAP spectra are Penrose-unstable for $\alpha$ above these values.}\label{tab:alpha}
+\end{table}
+
+For a Gaussian spectrum of standard deviation $wk_0$ around $k_0$, the threshold is $\frac12k_0H_s=w/\sqrt2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{diagrams/jonswap_gamma_alpha.png}\hfill
+\includegraphics[width=0.49\textwidth]{diagrams/jonswap_Tp_Hs.png}
+\caption{Stability of JONSWAP spectra. Left: in the $(\gamma,\alpha)$ plane; dotted, lines of constant steepness; crosses, sea states of the
+North Atlantic scatter diagram. Right: threshold for the significant wave height, for a given peak period.}\label{fig:diagrams}
+\end{figure}
+
+\section{This code}
+
+The main function is \texttt{CheckPenroseCondition(P, target, plot\_flag, X, Cutoff)}.
+
+\paragraph{Input.}
+\begin{itemize}
+  \item \texttt{P}: the spectrum, as the handle of a function that accepts arrays of positive and negative $k$.
+  \item \texttt{target}: $8\pi p/q$ for equation \eqref{eq:alber} (default: $8\pi$), and $1/(8\pi)$ for the spectrum of ocean waves, as in \eqref{eq:waves}.
+  \item \texttt{X}: the wavenumbers to be checked. Large ones are always stable, so when in doubt check values close to $0$.
+  \item \texttt{Cutoff}: the spectrum is negligible beyond it.
+\end{itemize}
+
+\paragraph{Output.} \texttt{Xstar}, the largest unstable wavenumber among \texttt{X} (empty if the spectrum is stable; if $X$ is unstable, so is
+$-X$, and the unstable bandwidth is $2X_*$); the handle of the figure; and \texttt{ratio}, the intensity of the spectrum relative to the threshold.
+
+\paragraph{Method.} The curve $S_X$ crosses the real axis at the zeros $k_*$ of $D_XP$, at the points
+\begin{equation}\label{eq:h}
+  h=\frac1\pi\int\frac{D_XP(k)}{k_*-k}\,dk .
+\end{equation}
+The integrand is not singular, so no Hilbert transform is needed. The winding number is the number of crossings to the right of the target at which
+$D_XP$ is decreasing, minus the number of those at which it is increasing. This holds also for spectra with several peaks. The largest $h$, divided by the
+target, is the \texttt{ratio}. The Hilbert transform, computed with the method of \cite{weideman}, is only used to plot the curves.
+
+\paragraph{Spectra and examples.} The folder \texttt{spectra} contains JONSWAP, Pierson--Moskowitz, Gaussian and measured spectra, in physical units.
+\texttt{demo\_Gaussian} and \texttt{demo\_waves} are examples, and \texttt{StabilityDiagrams} produces Figure~\ref{fig:diagrams}.
+
+\section{Domains of finite length}
+
+If \eqref{eq:alber} is solved numerically for $(x,y)\in[-\frac L2,\frac L2]^2$ with periodic boundary conditions, then only the wavenumbers
+\[
+  X_n=\frac nL,\qquad n\in\mathbb{N},
+\]
+are possible, in the convention of \eqref{eq:P} (that is, $2\pi n/L$ in terms of angular wavenumbers). If the background is unstable but
+$X_*<\frac1L$, the problem is artificially stabilized by the short domain. As a rule of thumb, $L$ should be large enough for
+$\frac2L$ or even $\frac3L$ to be unstable.
+
+A solver for the full, nonlinear Alber equation is available at \url{https://github.com/aathanas/rcn_Alber_MATLAB}.
+
+\begin{thebibliography}{9}
+\bibitem{alber} I.~E. Alber, \emph{The effects of randomness on the stability of two-dimensional surface wavetrains}, Proc. R. Soc. London A
+  363 (1978), 525--546.
+\bibitem{krm} A.~Athanassoulis, G.~Athanassoulis, M.~Ptashnyk and T.~Sapsis, \emph{Strong solutions for the Alber equation and stability of
+  unidirectional wave spectra}, Kinetic and Related Models 13 (2020), 703--737.
+\bibitem{fluids} A.~G. Athanassoulis and O.~Gramstad, \emph{Modelling of ocean waves with the Alber equation: application to non-parametric spectra
+  and generalisation to crossing seas}, Fluids 6 (2021), 291.
+\bibitem{weideman} J.~A.~C. Weideman, \emph{Computing the Hilbert transform on the real line}, Math. Comp. 64 (1995), 745--762.
+\end{thebibliography}
+
+\end{document}

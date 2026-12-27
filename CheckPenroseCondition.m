@@ -10,6 +10,8 @@ function [Xstar, fig1, ratio] = CheckPenroseCondition(P, target, plot_flag, X, C
 %      target = 8*pi*p/q.
 %  If the equation is written with p/2 instead of p, as in Kinetic and Related Models 13 (2020)
 %  703-737, use target = 4*pi*p/q.
+%  For ocean waves, with sp one of the functions in spectra/, use
+%      CheckPenroseCondition(sp.S, 1/(8*pi)).
 %
 %  INPUT
 %    P          handle of the spectrum, for arrays of positive and negative k
